@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open PropStream Login</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+    button {
+      background: #007bff;
+      border: none;
+      padding: 14px 24px;
+      color: white;
+      font-size: 18px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Open Login Screen in PropStream App</h2>
+
+  <button onclick="openLoginScreen()">Open Login</button>
+
+  <script>
+    function openLoginScreen() {
+      const appURL = "propstream://login";
+      const playStoreURL = "https://play.google.com/store/apps/details?id=com.equimine.PropStream";
+
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      if (!isMobile) {
+        alert("Open this page on your mobile device to launch the app.");
+        return;
+      }
+
+      window.location = appURL;
+
+      setTimeout(() => {
+        window.location = playStoreURL;
+      }, 1500);
+    }
+  </script>
+
+</body>
+</html>
